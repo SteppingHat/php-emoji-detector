@@ -119,6 +119,18 @@ class EmojiDetectorTest extends TestCase {
 		$this->assertSame(1, $emoji->getMbOffset(), "Emoji is indicating a position that is not expected");
 	}
 
+	public function testDetectRepeatedSubdivisionFlagOffsets() {
+		$england = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}";
+		$emojis = (new EmojiDetector())->detect("$england X $england X $england X");
+
+		$this->assertCount(3, $emojis);
+		foreach([0, 31, 62] as $index => $offset) {
+			$this->assertSame($england, $emojis[$index]->getEmoji());
+			$this->assertSame($offset, $emojis[$index]->getOffset());
+			$this->assertSame($index * 10, $emojis[$index]->getMbOffset());
+		}
+	}
+
 	public function testDetectDistinctEmoji() {
 		$string = 'WHAT IS A KILOMETER 🗣🗣🗣🦅🦅🦅';
 		$emojis = (new EmojiDetector())->detectDistinct($string);

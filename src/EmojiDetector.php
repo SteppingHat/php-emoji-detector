@@ -137,15 +137,15 @@ class EmojiDetector {
         $matches = [];
         foreach($this->regex as $icon) {
             if($unique) {
-                $strpos = mb_strpos($string, $icon);
+                $strpos = strpos($string, $icon);
                 if($strpos !== false) {
                     $matches[] = [$icon, $strpos];
                 }
             } else {
                 $lastPos = 0;
-                while (($lastPos = mb_strpos($string, $icon, $lastPos)) !== false) {
+                while (($lastPos = strpos($string, $icon, $lastPos)) !== false) {
                     $matches[] = [$icon, $lastPos];
-                    $lastPos = $lastPos + mb_strlen($icon);
+                    $lastPos = $lastPos + strlen($icon);
                 }
             }
         }
@@ -166,8 +166,8 @@ class EmojiDetector {
             $emojiInfo = new EmojiInfo();
 
             $emojiInfo->setEmoji($match[0]);
-            $emojiInfo->setOffset(strpos($string, $match[0], $match[1]));
-            $emojiInfo->setMbOffset(mb_strpos($string, $match[0], $match[1]));
+            $emojiInfo->setOffset($match[1]);
+            $emojiInfo->setMbOffset(mb_strlen(substr($string, 0, $match[1])));
 
             // Break apart the hex characters and build the hex string
             $hexCodes = [];
